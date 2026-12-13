@@ -5,7 +5,16 @@ const Hero = () => {
     const videoRef = useRef();
 
     useEffect(() => {
-        if (videoRef.current) videoRef.current.playbackRate = 1;
+        console.log("Hero mounted, video element:", videoRef.current);
+        if (videoRef.current) {
+            videoRef.current.playbackRate = 1;
+            videoRef.current.addEventListener('loadeddata', () => {
+                console.log("Video loaded successfully");
+            });
+            videoRef.current.addEventListener('error', (e) => {
+                console.error("Video error:", e);
+            });
+        }
     }, []);
 
     return (
@@ -14,7 +23,14 @@ const Hero = () => {
                 <h1>MacBook Pro</h1>
                 <img src="/title.png" alt="MacBook Title" />
             </div>
-            <video ref={videoRef} src="/videos/hero.mp4" autoPlay muted playsInline />
+            <video 
+                ref={videoRef} 
+                src="/videos/hero.mp4" 
+                autoPlay 
+                muted 
+                playsInline
+                onError={(e) => console.error("Video failed to load", e)}
+            />
 
             <button>Buy</button>
 

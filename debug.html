@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html>
+<head><title>Debug</title></head>
+<body>
+<h1 id="status">Loading...</h1>
+<pre id="errors"></pre>
+<script>
+fetch('http://localhost:5173')
+  .then(r => r.text())
+  .then(html => {
+    document.getElementById('status').textContent = 'HTML loaded';
+    console.log('Loaded');
+  })
+  .catch(e => {
+    document.getElementById('errors').textContent = e.toString();
+  });
+</script>
+</body>
+</html>
