@@ -26,6 +26,7 @@ const Hero = () => {
             <video 
                 ref={videoRef} 
                 src="/videos/hero.mp4" 
+                loop
                 autoPlay 
                 muted 
                 playsInline
